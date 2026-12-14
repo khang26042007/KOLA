@@ -2,12 +2,15 @@
 
 Tỉ lệ rửa tay đủ các bước, đủ thời gian tại các phòng mổ hiện nay chỉ đạt khoảng `60%`. Theo như chia sẻ từ Bệnh viện Bạch Mai - Hà Nội, hiện nay chưa có giải pháp nào để giám sát quy trình rửa tay của nhân viên y tế trước khi bước vào phòng mổ, cũng như chưa có bộ dữ liệu chính thức nào để train các model giám sát. Chính vì lí do ấy, dự án `KOLA` ra đời.
 
-Dự án được xây dựng từ đầu, từ thiết kế cột treo camera, chọn góc cho camera đến bước thu data từ `5 bạn tình nguyện viên` với các bước rửa tay đã được Bộ y tế sử dụng `(tổng cộng 540 video)`, cho đến bước train model và đạt kết quả `... F1-score`. Bên cạnh đó, dự án cũng dành được `giải Nhất tại HealthTech Connect (2026)`.
+Dự án được xây dựng từ đầu, từ thiết kế cột treo camera, chọn góc cho camera đến bước thu data từ `5 bạn tình nguyện viên` với các bước rửa tay đã được Bộ y tế sử dụng `(tổng cộng 540 video)`, cho đến bước train model và đạt kết quả `... F1-score`. Bên cạnh đó, dự án cũng dành được `giải Nhất tại HealthTech Connect (2026) - do Viện Khoa học Công nghệ và Sức khỏe Đại học Bách khoa Hà Nội tổ chức`.
 
 Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thành viên: Nguyễn Tiến Phú Khang (role research và engineer) cùng Hà Khánh Linh (role bussiness). Lưu ý: các role này chỉ là  để tham gia các cuộc thi, còn sản phẩm thực tế chưa được deploy thực tế.
 
 # Dưới đây là quy trình dự án:
 
+- Lưu ý: Dưới đây không phải toàn bộ kết quả mà code dự án chạy ra được, chỉ brief lại các thông số quan trọng trong dự án.
+
+- Ảnh về các bước rửa tay:
 ![alt text](asserts/image-2.png)
 
 # KOLA - Bước 0: Thu thập và kiểm soát chất lượng dữ liệu video rửa tay phòng mổ
@@ -20,7 +23,7 @@ Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thàn
 
 - 1.1 và 1.2: ![alt text](asserts/image-3.png)
 
-- 2.1->3 và 2.2.1->3 (cổ tay, cẳng tay và khuỷu tay): ![alt text](asserts/image-4.png)
+- 2.1->3 và 2.2.1->3: ![alt text](asserts/image-4.png)
 
 - 3.1 và 3.2: ![alt text](asserts/image-5.png)
 
