@@ -2,7 +2,7 @@
 
 Tỉ lệ rửa tay đủ các bước, đủ thời gian tại các phòng mổ hiện nay chỉ đạt khoảng `60%`. Theo như chia sẻ từ Bệnh viện Bạch Mai - Hà Nội, hiện nay chưa có giải pháp nào để giám sát quy trình rửa tay của nhân viên y tế trước khi bước vào phòng mổ, cũng như chưa có bộ dữ liệu chính thức nào để train các model giám sát. Chính vì lí do ấy, dự án `KOLA` ra đời.
 
-Dự án được xây dựng từ đầu, từ thiết kế cột treo camera, chọn góc cho camera đến bước thu data từ `5 bạn tình nguyện viên` với các bước rửa tay đã được Bộ y tế sử dụng, cho đến bước train model và đạt kết quả `... F1-score`. Bên cạnh đó, dự án cũng dành được `giải Nhất tại HealthTech Connect (2026)`.
+Dự án được xây dựng từ đầu, từ thiết kế cột treo camera, chọn góc cho camera đến bước thu data từ `5 bạn tình nguyện viên` với các bước rửa tay đã được Bộ y tế sử dụng `(tổng cộng 540 video)`, cho đến bước train model và đạt kết quả `... F1-score`. Bên cạnh đó, dự án cũng dành được `giải Nhất tại HealthTech Connect (2026)`.
 
 Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thành viên: Nguyễn Tiến Phú Khang (role research và engineer) cùng Hà Khánh Linh (role bussiness). Lưu ý: các role này chỉ là  để tham gia các cuộc thi, còn sản phẩm thực tế chưa được deploy thực tế.
 
@@ -33,7 +33,7 @@ Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thàn
 - 7.1 và 7.2: ![alt text](asserts/image-9.png)
 
 **Lưu ý:**
-- Đây là link của bộ dữ liệu: `https://drive.google.com/drive/folders/1Ey_VfnnK1w7eipJlieabnl0pJdVKYi6R?usp=sharing`, để chạy lại, bạn hãy download bộ dữ liệu này về và để vào thư mục DATA.
+- Đây là link của bộ dữ liệu: <https://drive.google.com/drive/folders/1Ey_VfnnK1w7eipJlieabnl0pJdVKYi6R?usp=sharing>, để chạy lại, bạn hãy download bộ dữ liệu này về và để vào thư mục DATA.
 - Nếu bạn có nhu cầu sử dụng bộ dữ liệu này, hãy nhắn tin qua gmail này để mình biết, mình rất welcome các bạn sử dụng dữ liệu với mục đích chính đáng (train model, mở competition, ...).
 
 # KOLA - Bước 1: Lập Manifest, Kiểm Tra Log & Chia Tập Theo Người
