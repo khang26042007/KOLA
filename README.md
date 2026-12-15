@@ -2,7 +2,7 @@
 
 Tỉ lệ rửa tay đủ các bước, đủ thời gian tại các phòng mổ hiện nay chỉ đạt khoảng `60%`. Theo như chia sẻ từ Bệnh viện Bạch Mai - Hà Nội, hiện nay chưa có giải pháp nào để giám sát quy trình rửa tay của nhân viên y tế trước khi bước vào phòng mổ, cũng như chưa có bộ dữ liệu chính thức nào để train các model giám sát. Chính vì lí do ấy, dự án `KOLA` ra đời.
 
-Dự án được xây dựng từ đầu, từ thiết kế cột treo camera, chọn góc cho camera đến bước thu data từ `5 bạn tình nguyện viên` với các bước rửa tay đã được Bộ y tế sử dụng `(tổng cộng 540 video)`, cho đến bước train model và đạt kết quả `... F1-score`. Bên cạnh đó, dự án cũng dành được `giải Nhất tại HealthTech Connect (2026) - do Viện Khoa học Công nghệ và Sức khỏe Đại học Bách khoa Hà Nội tổ chức`.
+Dự án được xây dựng từ đầu, từ thiết kế cột treo camera, chọn góc cho camera đến bước thu data từ `5 bạn tình nguyện viên` với các bước rửa tay đã được Bộ y tế sử dụng `(tổng cộng 540 video)`, cho đến bước train model và đạt kết quả `90% F1-score ở cả tập val và tập test với tốc độ 20 ms/1 cửa sổ`. Bên cạnh đó, dự án cũng dành được `giải Nhất tại HealthTech Connect (2026) - do Viện Khoa học Công nghệ và Sức khỏe Đại học Bách khoa Hà Nội tổ chức`.
 
 Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thành viên: Nguyễn Tiến Phú Khang (role research và engineer) cùng Hà Khánh Linh (role bussiness). Lưu ý: các role này chỉ là  để tham gia các cuộc thi, còn sản phẩm thực tế chưa được deploy thực tế.
 
@@ -92,3 +92,26 @@ Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thàn
 - `best_model.pt`: trọng số cho model mạnh nhất.
 - `confusion_matrix_val.png`, `confusion_matrix_test.png`: ma trận nhầm lẫn cho tập val và tập test.
 - `train_report.txt`, `train_and_test_report.txt`: báo cáo về phần cứng, độ chính xác, tốc độ suy luận.
+
+# Kết quả:
+=== Danh gia cua so 1s tap val (P03) ===
+
+  Loss         : 1.0587
+
+  Window Acc   : 0.8831
+
+  Window F1    : 0.8962
+
+  Toc do       : 17.71 ms / cua so 1s (~56.5 win/s)
+
+=== Danh gia cua so 1s tap test (P02) ===
+
+  Loss         : 0.9866
+
+  Window Acc   : 0.8968
+
+  Window F1    : 0.9141
+  
+  Toc do       : 22.29 ms / cua so 1s (~44.9 win/s)
+
+![alt text](asserts/image-10.png)
