@@ -17,7 +17,7 @@ Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thàn
 
 **Quy trình:**
 - Chia 18 lớp hành động (Classes): Tương ứng với 18 bước rửa tay ngoại khoa chi tiết (tách riêng tay trái/phải, cổ tay/cẳng tay/khuỷu tay...).
-- Quay trên 1 camera `(1080p - 30fps)` được đặt cách mặt đất `205cm`, góc tạo bởi camera so với phương thẳng đứng (alpha): `tan(alpha) = 0.5`.
+- Quay trên 1 camera `(1080p - 30fps)` được đặt cách mặt đất `211cm`, góc tạo bởi camera so với phương thẳng đứng (alpha): `tan(alpha) = 0.5`.
 
 **Cụ thể 18 lớp hành động:**
 
@@ -46,7 +46,7 @@ Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thàn
 
 **Quy trình:**
 - Đối chiếu file log.csv trong DATA và số video thực có, cũng như số frames mỗi video (Đầy đủ số lượng video, một số video mất frames nhưng không đáng kể).
-- Phân chia DATA theo người (`train`: P01, P03, P04 | `val`: P05 | `test`: P02), tránh rò rỉ dữ liệu và chia theo kích thước tay, cũng như cách rửa tay.
+- Phân chia DATA theo người (`train`: P01, P04, P05 | `val`: P03 | `test`: P02), tránh rò rỉ dữ liệu và chia theo kích thước tay, cũng như cách rửa tay.
 
 **Đầu ra:** (KOLA/CODE/work)
 - `manifest.csv`: danh sách video hợp lệ.
@@ -71,6 +71,24 @@ Dự án được bắt đầu từ tháng 8/2026 - tháng 11/2026 bởi 2 thàn
 - Thư mục crops: chứa từng ảnh cho từng frames đã cắt.
 - Thư mục grids: ảnh lưới tổng quan được ghép lại.
 
-**Ví dụ về đầu ra:**
+**Ví dụ về đầu ra crop ảnh:**
 ![alt text](asserts/image.png)
 ![alt text](asserts/image-1.png)
+
+# KOLA - Bước 3: Huấn luyện và đánh giá mô hình nhận diện hành động/cử chỉ từ video ngắn (cửa sổ 1 giây) sử dụng kiến trúc TSM ResNet-50 được pretrain trên bộ dữ liệu Something-Something V2
+
+**Đầu vào:** (KOLA/CODE/work) 
+- `crops_adapt448.csv`: lấy thứ tự frames, nhãn, người thực hiện (trong tập nào lấy từ `splits.json`).
+- Các tệp ảnh ứng với file csv, kích thước ảnh chuyển về `256x256`.
+- Pretrain Checkpoint: tệp trọng số TSM ResNet50 trên tập Something-Something V2 (23.5M tham số).
+
+**Quy trình:**
+- Đưa bài toán về dạng `1s qua đã thực hiện hành động gì` vì có những động tác chỉ nhìn nguyên 1 frames riêng lẻ sẽ không thấy khác biệt, nên `sẽ lấy trung bình của 6 frames (1s) để cho ra kết quả`.
+- Gộp `3.1, 3.2 -> 3` và `5.1, 5.2 -> 5` do các bước tay trái hay tay phải chủ động thực hiện gần như là tương tự và không ảnh hưởng.
+- Nhân bản thêm dữ liệu bằng cách: lật ngang ảnh để `trái và phải đổi chỗ`, biến đổi ngẫu nhiên (`cắt, thu, phóng, xoay 12°, chỉnh màu, chuyển ảnh xám, xóa vùng ngẫu nhiên`).
+- Sử dụng tối ưu hóa `AdamW`, và `Early Stopping` nếu model không cải thiện trong 6 epoch liên tiếp. 
+
+**Đầu ra:** (KOLA/CODE/output)
+- `best_model.pt`: trọng số cho model mạnh nhất.
+- `confusion_matrix_val.png`, `confusion_matrix_test.png`: ma trận nhầm lẫn cho tập val và tập test.
+- `train_report.txt`, `train_and_test_report.txt`: báo cáo về phần cứng, độ chính xác, tốc độ suy luận.
